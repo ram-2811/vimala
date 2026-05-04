@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 Login</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+
+  /* SCROLL ENABLE */
+  min-height: 100vh;
+  overflow-y: auto;
+
+  display: flex;
+  justify-content: center;
+
+  /* MOVE LOGIN DOWN */
+  align-items: flex-end;
+
+  padding: 20px;
+
+  background: black; /* fills empty space */
+
+  /* align-items: flex-start;  🔥 important */
+
+  padding: 40px 10px;
+}
+
+/* BACKGROUND IMAGE (NO CROP, NO ZOOM) */
+.bg-img {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain; /* no crop */
+
+  z-index: -1;
+}
+/* LOGIN BOX */
+.login-box {
+  width: 90%;
+  max-width: 320px;
+
+  background: rgba(255,255,255,0.95);
+  padding: 20px;
+  border-radius: 20px;
+
+  margin-top: 390px; /* 👈 controls position */
+
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+/* TITLE */
+h2 {
+  margin-bottom: 15px;
+  color: #9370DB;
+}
+
+/* INPUTS */
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #9370DB;
+  color: white;
+
+  cursor: pointer;
+}
+
+/* PREVIEW */
+.preview {
+  font-size: 13px;
+  color: #555;
+  margin-top: -5px;
+  margin-bottom: 8px;
+  font-style: italic;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND IMAGE -->
+<img src="back.jpg" class="bg-img">
+
+<!-- LOGIN BOX -->
+<div class="login-box">
+  <h2>🎂 Login 🎉</h2>
+
+  <input type="date" id="dob" oninput="showPreview()">
+  <div class="preview" id="dobPreview"></div>
+
+  <input type="text" id="fav" oninput="showPreview()" placeholder="your favourite I know ?">
+  <div class="preview" id="favPreview"></div>
+
+  <button onclick="checkLogin()">Login</button>
+</div>
+
+<script>
+function showPreview() {
+  document.getElementById("dobPreview").innerText =
+    document.getElementById("dob").value
+      ? "DOB: " + document.getElementById("dob").value
+      : "";
+
+  document.getElementById("favPreview").innerText =
+    document.getElementById("fav").value
+      ? "Favourite: " + document.getElementById("fav").value
+      : "";
+}
+
+function checkLogin() {
+  const dob = document.getElementById("dob").value;
+  const fav = document.getElementById("fav").value.trim().toLowerCase();
+
+  const correctDob = "2005-08-22";
+  const correctFav = "radhakrishna";
+
+  if (dob === correctDob && fav === correctFav) {
+    window.location.href = "siva.html";
+  } else {
+    alert("Wrong Date of Birth or Favourite! Try again 🎂");
+  }
+}
+</script><script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAbb-9Jx8RotvbYR2lSgBhvygnziy4Y5MU",
+    authDomain: "vimala-fcc59.firebaseapp.com",
+    projectId: "vimala-fcc59",
+    storageBucket: "vimala-fcc59.firebasestorage.app",
+    messagingSenderId: "562203251407",
+    appId: "1:562203251407:web:fe48d65696d203f3069dba",
+    measurementId: "G-BZKJ3QMHF6"
+  };
+
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.checkLogin = async function () {
+  const dob = document.getElementById("dob").value;
+  const fav = document.getElementById("fav").value.trim().toLowerCase();
+
+  const user2 = (await getDoc(doc(db, "users", "user2"))).data();
+  const user1 = (await getDoc(doc(db, "users", "user1"))).data();
+  const controlRef = doc(db, "control", "status");
+  const control = (await getDoc(controlRef)).data();
+
+  // 🔥 NOW user2 is ACTIVATOR
+  if (dob === user2.dob && fav === user2.fav) {
+    await updateDoc(controlRef, { activated: true });
+    alert("User 2 activated system ✅");
+    window.location.href = "vimala.html";
+  }
+
+  // 🔥 user1 becomes normal user
+  else if (dob === user1.dob && fav === user1.fav) {
+    if (control.activated) {
+      window.location.href = "vimala.html";
+    } else {
+      alert("User 2 must login first 🔒");
+    }
+  }
+
+  else {
+    alert("Wrong details ❌");
+  }
+};
+</script>
+</body>
+</html>

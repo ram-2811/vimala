@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Happy Birthday 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #5a0d32, #5c071b, #771096, #a12497);
+      background-size: 400% 400%;
+      animation: gradientMove 10s ease infinite;
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+      flex-direction: column;
+      /* padding: 15px; */
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: rgba(255, 182, 193, 0.25);
+      padding: 25px 20px;
+      border-radius: 20px;
+      box-shadow: 0px 10px 40px rgba(255,105,180,0.6);
+      width: 100%;
+      max-width: 400px;
+      animation: fadeIn 1.5s ease-in-out;
+      position: relative;
+      z-index: 5;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 10px 40px rgba(255,105,180,0.4);
+}
+
+    h1, h2, .slogan, .footer {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: textFade 1s forwards;
+      word-wrap: break-word;
+    }
+    h1 { animation-delay: 0.3s; }
+    h2 { animation-delay: 0.8s; }
+    .slogan { animation-delay: 1.3s; }
+    .footer { animation-delay: 1.8s; }
+
+    @keyframes textFade {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: clamp(1.4em, 6vw, 2.3em);
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 6px rgba(255,20,147,0.7);
+    }
+
+    h2 {
+      font-size: clamp(0.85em, 3.5vw, 1.1em);
+      font-weight: 400;
+      margin-bottom: 15px;
+      opacity: 0.9;
+      line-height: 1.5em;
+    }
+
+    .slogan {
+      font-size: clamp(0.85em, 3.5vw, 1.1em);
+      font-weight: bold;
+      margin-bottom: 25px;
+      color: #fff0f6;
+      text-shadow: 1px 1px 6px rgba(255,20,147,0.8);
+    }
+
+    /* Flip container */
+    .flip-container {
+      perspective: 1000px;
+      margin: 0 auto 25px;
+    border-color: #5a0d32;
+      width: 65vw;
+      max-width: 200px;
+      aspect-ratio: 1/1;
+    }
+
+    .flipper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .front, .back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 1px solid #5a0656;
+      backface-visibility: hidden;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(255,105,180,0.8);
+    }
+
+    .front img, .back img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .back { transform: rotateY(180deg); }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      z-index: 999;
+      opacity: 0.9;
+      animation: fall 5s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(720deg); }
+    }
+
+    /* Sparkling stars */
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: sparkle 2s infinite ease-in-out;
+      pointer-events: none;
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.8); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: clamp(0.75em, 2.5vw, 0.9em);
+      opacity: 0.85;
+      color: #ffe4f1;
+    }
+
+    /* Extra small devices */
+    @media (max-width: 360px) {
+      .flip-container { width: 75vw; max-width: 160px; }
+      h1 { font-size: 1.2em; }
+    }
+
+
+/* Container */
+.main-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* gap: 25px; */
+  flex-wrap: wrap;
+}
+
+/* HEART SHAPE */
+.heart-box {
+  position: relative;
+  width: 110px;
+  margin: 0;   /* 🔥 important */
+
+  height: 100px;
+}
+
+/* IMAGE */
+.heart-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  clip-path: path("M55 90 L10 45 A25 25 0 0 1 55 20 A25 25 0 0 1 100 45 Z");
+}
+
+/* fallback heart using shapes */
+.heart-box::before,
+.heart-box::after {
+  content: "";
+  position: absolute;
+  width: 55px;
+  height: 90px;
+  background: transparent;
+  border-radius: 55px 55px 0 0;
+  top: 0;
+}
+
+.heart-box::before {
+  left: 55px;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+
+.heart-box::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+/* Position adjustments */
+.left-heart {
+  margin-right: 10px;
+}
+
+.right-heart {
+  margin-left: 10px;
+}
+/* HEART BEAT EFFECT */
+.heart-box {
+  animation: heartbeat 1s ease-in-out infinite;
+}
+/* Different heartbeat speeds */
+.left-heart {
+  animation: heartbeatSlow 1.4s ease-in-out infinite;
+}
+
+.right-heart {
+  animation: heartbeatFast 0.9s ease-in-out infinite;
+}
+
+/* Glow effect */
+.heart-box {
+  filter: drop-shadow(0 0 10px rgb(173, 44, 163))
+          drop-shadow(0 0 20px hotpink)
+          drop-shadow(0 0 30px rgb(165, 59, 168));
+}
+button {
+  margin-top: 15px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(45deg, #ff4e9b, #ff9a9e);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 15px hotpink;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+#miniHeartContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  display: flex;              /* 🔥 REQUIRED */
+  justify-content: center;    /* center the row */
+  align-items: flex-start;
+
+  gap: 6px;
+  overflow: hidden;
+}
+/* Slow beat */
+@keyframes heartbeatSlow {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* Fast beat */
+@keyframes heartbeatFast {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+/* Smooth continuous beat */
+@keyframes heartbeat {
+  0%   { transform: scale(1); }
+  25%  { transform: scale(1.15); }
+  50%  { transform: scale(1); }
+  75%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}  
+.mini-heart {
+  position: fixed;
+  bottom: -20px;
+  width: 15px;
+  height: 15px;
+  background: pink;
+  transform: rotate(45deg);
+  animation: floatUp linear forwards;
+  z-index: 1;
+}
+
+.mini-heart::before,
+.mini-heart::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: pink;
+  border-radius: 50%;
+}
+
+.mini-heart::before { top: -7px; left: 0; }
+.mini-heart::after { left: -7px; top: 0; }
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-100vh) rotate(45deg);
+    opacity: 0;
+  }
+}
+#musicBtn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(45deg, #ff4e9b, #ff9a9e);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 15px hotpink;
+}
+  </style>
+</head>
+<body>
+<div class="main-container hearts-row">
+  <!-- <div class="heart-box"><img src="3.jpg"></div>
+  <div class="heart-box"><img src="6.jpg"></div>
+  <div class="heart-box"><img src="19.jpg"></div>
+</div> -->
+  <div class="card">
+    <!-- Image flip effect -->
+    <div class="flip-container" id="flipCard">
+      <div class="flipper" id="flipper">
+        <div class="front">
+          <img id="frontImg" src="1.jpg" alt="1.jpg">
+        </div>
+        <div class="back">
+          <img id="backImg" src="2.jpg" alt="2.jpg">
+        </div>
+      </div>
+    </div>
+
+    <h1>🎂 Happy  22 nd Birthday VIMALA Eruma 💖🎉</h1>
+    <h2>Wishing you endless joy, love, and success! 💖</h2>
+    <div class="slogan">💝 Sparkle like Barbie, Shine like a Star 💝</div>
+    <div class="footer">– From Your Best Friend</div>
+  </div>
+<button id="musicBtn">▶ Play Music</button><br>
+  <!-- Birthday Music -->
+  <audio id="bgMusic" autoplay muted playsinline loop>
+    <source src="birthday.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio> <br><br>
+  <button onclick="goNextPage()">Next ➡️</button>
+  <!-- RIGHT HEART -->
+  <!-- <div class="heart-box right-heart">
+    <img src="2.jpg" alt="Heart Right"></div> 
+   <div class="heart-box right-heart">
+    <img src="2.jpg" alt="Heart Right"></div>  <div class="heart-box right-heart">
+    <img src="2.jpg" alt="Heart Right"></div> -->
+   <script>
+function goNextPage() {
+  window.location.href = "next.html"; // your next page file
+}
+</script> <script> 
+    const music = document.getElementById("bgMusic");
+
+    // Autoplay attempt
+    window.addEventListener("load", () => {
+      music.play().then(() => {
+        // Unmute after short delay (so autoplay works on mobile)
+        setTimeout(() => { music.muted = false; }, 500);
+      }).catch(() => {
+        console.log("Autoplay blocked, enabling on first tap.");
+        // fallback: play on first click/touch
+        document.body.addEventListener("click", () => {
+          music.muted = false;
+          music.play();
+        }, { once: true });
+      });
+    });
+
+    // Confetti Effect
+    function launchConfetti() {
+      for (let i = 0; i < 30; i++) {
+        let conf = document.createElement("div");
+        conf.className = "confetti";
+        conf.style.width = Math.random() > 0.5 ? "10px" : "6px";
+        conf.style.height = conf.style.width;
+        conf.style.left = Math.random() * window.innerWidth + "px";
+        conf.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        conf.style.animationDuration = (2 + Math.random() * 3) + "s";
+        conf.style.transform = `rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 5000);
+      }
+    }
+    launchConfetti();
+    setInterval(launchConfetti, 4000);
+
+    // Star sparkle background
+    function createStars() {
+      for (let i = 0; i < 40; i++) {
+        let star = document.createElement("div");
+        star.className = "star";
+        star.style.top = Math.random() * window.innerHeight + "px";
+        star.style.left = Math.random() * window.innerWidth + "px";
+        star.style.animationDuration = (1 + Math.random() * 2) + "s";
+        document.body.appendChild(star);
+      }
+    }
+    createStars();
+
+    // Random image flip logic
+    const images = Array.from({length: 24}, (_, i) => `${i+1}.jpg`);
+    const frontImg = document.getElementById("frontImg");
+    const backImg = document.getElementById("backImg");
+    const flipper = document.getElementById("flipper");
+
+    let angle = 0;
+    function getRandomImage(exclude) {
+      let newImg;
+      do {
+        newImg = images[Math.floor(Math.random() * images.length)];
+      } while (newImg === exclude);
+      return newImg;
+    }
+
+    flipper.addEventListener("click", function() {
+      angle += 180;
+      flipper.style.transform = `rotateY(${angle}deg)`;
+
+      if (angle % 360 === 180) {
+        backImg.src = getRandomImage(frontImg.src.split("/").pop());
+      } else {
+        frontImg.src = getRandomImage(backImg.src.split("/").pop());
+      }
+    });
+    function createFloatingHeart() {
+  const heart = document.createElement("div");
+  heart.className = "mini-heart";
+
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createFloatingHeart, 800);
+
+
+
+
+  </script>
+</body>
+</html>
